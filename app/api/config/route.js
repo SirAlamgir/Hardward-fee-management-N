@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { json, route, body } from '@/lib/server/http';
 import { Setting } from '@/lib/server/models';
 import { requireAdmin } from '@/lib/server/auth';
+import { connectDB } from '@/lib/server/db';
 
 // Token kabhi browser ko wapas nahi bheja jata, sirf ye ke set hai ya nahi
 function view(s) {
@@ -30,7 +31,8 @@ const schema = z.object({
 
 export const PUT = route(async (req) => {
   const d = schema.parse(await body(req));
-  await requireAdmin(req, d.username, d.password);
+  await requireAdmin(req, d.username, d.password); // pehle password, phir database
+  await connectDB();
 
   const update = { academyName: d.academyName, adminWhatsApp: d.adminWhatsApp, waApiEnabled: d.waApiEnabled, waApiPhoneId: d.waApiPhoneId };
   if (d.clearToken) update.waApiToken = '';
@@ -44,4 +46,4 @@ export const PUT = route(async (req) => {
 
   const s = await Setting.findByIdAndUpdate('app', update, { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true }).lean();
   return json(view(s));
-});
+}, { db: false });

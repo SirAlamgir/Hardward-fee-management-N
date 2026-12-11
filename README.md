@@ -4,6 +4,8 @@ Purana React (Vite) frontend aur Express backend ab **ek hi Next.js 16 app** hai
 Pages aur API dono isi project mein hain, is liye alag server chalane ki zaroorat nahi.
 
 ## Chalane ka tareeqa
+Har naya zip **khali folder** mein extract karein (purane folder ke upar nahi), warna purani files reh kar build error deti hain.
+
 ```bash
 npm install
 npm run dev          # http://localhost:3000
@@ -23,21 +25,18 @@ npm start
 |---|---|
 | `MONGODB_URI` | Atlas connection string |
 | `ADMIN_USERNAME` | Settings save karne ke liye username (abhi `admin`) |
-| `ADMIN_PASSWORD_HASH` | Password ka hash (abhi password `admin123` hai, **zaroor badlein**) |
+| `ADMIN_PASSWORD` | Settings save karne ke liye password (abhi `admin123`, **zaroor badlein**) |
 | `ACADEMY_NAME`, `ACADEMY_PHONE` | Shuru ki value. Baad mein app ki **Settings** se badlein |
 | `COUNTRY_CODE` | WhatsApp number ke liye (92) |
 | `DNS_SERVERS` | Agar Atlas ka SRV lookup fail ho (kuch ISPs par) |
 
-Naya password:
-```bash
-npm run hash -- MeraNayaPassword
-```
-Is command ka jawab do hisson mein aata hai: `.env.local` wali line (jis mein `$` se pehle `\` laga hota hai) aur Vercel dashboard wali line (bagair `\` ke).
-Purane backend ka hash bhi chal jayega: `.env.local` mein us ke har `$` se pehle `\` laga dein.
+**Password badalna:** `.env.local` mein `ADMIN_PASSWORD="NayaPassword"` likhein aur server **restart** karein (`Ctrl+C`, phir `npm run dev` / `npm start`). Env file sirf server shuru hote waqt parhi jati hai.
+
+(Optional) Password ki jagah hash rakhna ho: `npm run hash -- NayaPassword` chalayein aur jo line aaye wo `.env.local` mein daalein. Hash ke har `$` se pehle `\` zaroori hai, warna Next.js hash bigaar deta hai.
 
 ## Vercel par deploy
 1. Project GitHub par push karein, phir Vercel mein import karein.
-2. Vercel > Settings > Environment Variables mein `.env.local` wali keys daal dein (hash bagair `\` ke). `DNS_SERVERS` ki zaroorat nahi.
+2. Vercel > Settings > Environment Variables mein `.env.local` wali keys daal dein (`ADMIN_PASSWORD` samait). `DNS_SERVERS` ki zaroorat nahi.
 3. MongoDB Atlas > Network Access mein `0.0.0.0/0` allow karein.
 
 ## Speed: kya kiya gaya
@@ -78,4 +77,4 @@ lib/server/       MongoDB connection, models, fee ka hisaab, admin check
 Due = (admission se aaj tak ke mahine × monthly fee) − jama shuda fee. Ek mahine ki fee qiston mein jama ho sakti hai, mahine ki fee se zyada nahi.
 Waqt Pakistan (Asia/Karachi) ke mutabiq.
 
-**Ek tabdeeli**: Payment History bagair search ke sirf taaza 300 payments dikhati hai (jaldi load ke liye). Purani payment ke liye student ka naam ya ID search karein, tab saari dikhti hain.
+**Note**: Payment History bagair search ke sirf taaza 300 payments dikhati hai (jaldi load ke liye). Purani payment ke liye student ka naam ya ID search karein, tab saari dikhti hain.
